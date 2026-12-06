@@ -23,8 +23,15 @@ Learning Repository's [Adult dataset](https://archive.ics.uci.edu/dataset/2/adul
 python train_model.py
 ```
 
-This writes `models/income_model.pkl` locally. The model file is intentionally
-not tracked in Git; train it after setting up the project.
+The trained model is included at `models/income_model.pkl`, so the dashboard
+works immediately after installing dependencies. To retrain it with the
+included dataset:
+
+```bash
+python train_model.py
+```
+
+The training script writes a compact model to `models/income_model.pkl`.
 
 ## Run the dashboard
 

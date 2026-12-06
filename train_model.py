@@ -4,6 +4,7 @@ from pathlib import Path
 
 import joblib
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score
 from sklearn.model_selection import train_test_split
 
 from data_preprocessing import preprocess_data
@@ -41,7 +42,9 @@ def main():
     )
 
     model = RandomForestClassifier(
-        n_estimators=200,
+        n_estimators=80,
+        max_depth=14,
+        min_samples_leaf=3,
         random_state=42,
         n_jobs=-1,
     )
@@ -49,10 +52,12 @@ def main():
 
     models_dir = PROJECT_ROOT / "models"
     models_dir.mkdir(parents=True, exist_ok=True)
-    joblib.dump(model, models_dir / "income_model.pkl")
+    model_path = models_dir / "income_model.pkl"
+    joblib.dump(model, model_path, compress=3)
 
-    print(f"Model saved to {models_dir / 'income_model.pkl'}")
+    print(f"Model saved to {model_path}")
     print(f"Training rows: {len(X_train)}, test rows: {len(X_test)}")
+    print(f"Holdout accuracy: {accuracy_score(y_test, model.predict(X_test)):.4f}")
 
 
 if __name__ == "__main__":
